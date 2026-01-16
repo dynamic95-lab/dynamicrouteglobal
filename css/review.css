@@ -361,3 +361,11 @@
   margin-top: 0;
   margin-bottom: 1.5rem;
 }
+.affiliate-disclosure {
+  font-size: 0.9rem;
+  color: #bbb;
+  background: rgba(255,255,255,0.04);
+  padding: 10px 14px;
+  border-left: 3px solid #f5c400;
+  margin: 16px 0 24px;
+}
