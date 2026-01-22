@@ -19,6 +19,55 @@
 <link rel="stylesheet" href="css/home.css">
 
 </head>
+<a href="/pages/reviews.html" class="floating-trending">
+  🔥 Trending Reviews
+</a>
+<script>
+const hotNowItems = [
+  {
+    title: "📱 iPhone vs Samsung (Flagship Comparison)",
+    url: "/reviews/iphone-vs-samsung.html"
+  },
+  {
+    title: "💡 Best Lighting Kits",
+    url: "/reviews/best-lighting-kits.html"
+  },
+  {
+    title: "📷 Best Cameras for Creators",
+    url: "/reviews/best-cameras-for-creators.html"
+  },
+  {
+    title: "📱 Best Smartphones for Creators",
+    url: "/reviews/best-smartphones-for-content-creation.html"
+  },
+  {
+    title: "🚗 Best Car Electronics & Accessories",
+    url: "/reviews/best-car-electronics-and-accessories.html"
+  }
+];
+
+  // Rotate daily using date seed
+  const daySeed = new Date().getDate();
+  const rotated = hotNowItems
+    .slice(daySeed % hotNowItems.length)
+    .concat(hotNowItems.slice(0, daySeed % hotNowItems.length));
+
+  const container = document.getElementById("hotNowLinks");
+
+  rotated.slice(0, 3).forEach(item => {
+    const link = document.createElement("a");
+    link.href = item.url;
+    link.textContent = item.title;
+    link.onclick = () => {
+      gtag('event', 'hot_now_click', {
+        event_category: 'Homepage Promotion',
+        event_label: item.title,
+        value: 1
+      });
+    };
+    container.appendChild(link);
+  });
+</script>
 
 <body class="home-page">
 
@@ -86,6 +135,41 @@
 
   </div>
 
+</section>
+<!-- HOT RIGHT NOW -->
+<section class="hot-now">
+  <h2>🔥 Hot Right Now</h2>
+  <p class="hot-sub">
+    Trending reviews creators and buyers are checking out today.
+  </p>
+
+  <div class="hot-links">
+    <a href="/reviews/best-lighting-kits.html"
+       onclick="trackHotNow('Best Lighting Kits')">
+      💡 Best Lighting Kits
+    </a>
+
+    <a href="/reviews/best-cameras-for-creators.html"
+       onclick="trackHotNow('Best Cameras for Creators')">
+      📷 Best Cameras for Creators
+    </a>
+
+    <a href="/reviews/best-smartphones-for-content-creation.html"
+       onclick="trackHotNow('Best Smartphones for Creators')">
+      📱 Best Smartphones for Creators
+    </a>
+  </div>
+</section>
+<!-- HOT RIGHT NOW (MOBILE ONLY) -->
+<section class="hot-now mobile-only">
+  <h2>🔥 Hot Right Now</h2>
+  <p class="hot-sub">
+    Trending reviews people are checking out today.
+  </p>
+
+  <div class="hot-links" id="hotNowLinks">
+    <!-- JS injects links here -->
+  </div>
 </section>
 
 <section class="steps">

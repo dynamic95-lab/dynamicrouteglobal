@@ -18,6 +18,58 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/inner.css">
 </head>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const blogList = document.querySelector(".blog-list") || document.querySelector("main");
+    if (!blogList) return;
+
+    const posts = Array.from(blogList.children);
+
+    const techPosts = posts.filter(post =>
+      post.querySelector(".tag") &&
+      post.querySelector(".tag").textContent.trim() === "TECH"
+    );
+
+    const otherPosts = posts.filter(post =>
+      !post.querySelector(".tag") ||
+      post.querySelector(".tag").textContent.trim() !== "TECH"
+    );
+
+    blogList.innerHTML = "";
+
+    techPosts.forEach(post => blogList.appendChild(post));
+    otherPosts.forEach(post => blogList.appendChild(post));
+  });
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const container = document.querySelector(".blog-list") || document.querySelector("main");
+    if (!container) return;
+
+    const posts = Array.from(container.children);
+
+    const featured = posts.filter(p => p.dataset.featured === "true");
+
+    const tech = posts.filter(p =>
+      p.dataset.featured !== "true" &&
+      p.querySelector(".tag") &&
+      p.querySelector(".tag").textContent.trim() === "TECH"
+    );
+
+    const others = posts.filter(p =>
+      p.dataset.featured !== "true" &&
+      (!p.querySelector(".tag") || p.querySelector(".tag").textContent.trim() !== "TECH")
+    );
+
+    container.innerHTML = "";
+
+    featured.forEach(p => container.appendChild(p));
+    tech.forEach(p => container.appendChild(p));
+    others.forEach(p => container.appendChild(p));
+  });
+</script>
+
 <body>
 
 <!-- NAV -->
@@ -109,6 +161,32 @@
     </p>
     <a href="blog/blog-6.html">Read Article →</a>
   </div>
+
+  <!-- BLOG -->
+<article class="blog-card">
+  <span class="tag">TECH</span>
+  <h2>iPhone vs Samsung in 2026: Which Smartphone Should You Buy?</h2>
+  <p>
+    A practical breakdown of the iPhone vs Samsung debate, comparing cameras,
+    video quality, software experience, and which platform is better for creators.
+  </p>
+  <a href="/blog/iphone-vs-samsung.html" class="btn">
+    Read Article →
+  </a>
+</article>
+<!-- BLOG -->
+<article class="blog-card">
+  <span class="tag">TECH</span>
+  <h2>Samsung Galaxy S24 Ultra vs Google Pixel 8 Pro</h2>
+  <p>
+    A detailed comparison of Samsung and Google’s flagship smartphones,
+    focusing on camera quality, AI features, performance, and which phone
+    is better for creators and power users.
+  </p>
+  <a href="/blog/s24-ultra-vs-pixel-8-pro.html" class="btn">
+    Read Article →
+  </a>
+</article>
 
   <!-- BLOG 7 -->
   <div class="card">
