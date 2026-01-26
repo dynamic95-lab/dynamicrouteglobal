@@ -958,4 +958,32 @@
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
 }
+/* FORCE ENABLED OUTLINE BUTTONS */
+.btn.outline {
+  opacity: 1 !important;
+  pointer-events: auto;
+  cursor: pointer;
+  color: #111;               /* or your brand color */
+  background: transparent;
+  border: 2px solid #f5c84b; /* matches your gold tone */
+}
+
+/* Hover state */
+.btn.outline:hover {
+  background: #f5c84b;
+  color: #000;
+}
+/* FIX outline button visibility */
+.review-card .btn.outline {
+  color: #f5c84b !important;      /* gold text */
+  border: 2px solid #f5c84b;
+  background: transparent;
+  opacity: 1;
+}
+
+/* Hover state */
+.review-card .btn.outline:hover {
+  background: #f5c84b;
+  color: #000 !important;
+}
 

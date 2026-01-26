@@ -97,3 +97,8 @@
     padding: 28px 20px;
   }
 }
+.btn.outline {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}

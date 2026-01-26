@@ -369,3 +369,8 @@
   border-left: 3px solid #f5c400;
   margin: 16px 0 24px;
 }
+.btn.outline {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}

@@ -486,3 +486,8 @@ body.blog-article .mobile-nav,
 body.blog-article .mobile-nav-toggle {
   display: none !important;
 }
+.btn.outline {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}

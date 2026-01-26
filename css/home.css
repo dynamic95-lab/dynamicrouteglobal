@@ -737,4 +737,9 @@ section {
     padding-right: 18px;
   }
 }
+.btn.outline {
+  opacity: 1;
+  pointer-events: auto;
+  cursor: pointer;
+}
 
